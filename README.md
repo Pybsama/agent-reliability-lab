@@ -28,13 +28,13 @@ Engineering docs: [Architecture](docs/architecture.md) · [ADRs](docs/design-dec
 
 ## Quick Start
 
-*(PyPI package name: `agent-reliability-lab-cli` via [publish.yml](.github/workflows/publish.yml))*
-
 ```bash
-pip install git+https://github.com/anjalisrgi/agent-reliability-lab.git
+pip install agent-reliability-lab-cli
 agentlab init
 agentlab demo --html reliability.html
 ```
+
+Or install with `agent-eval-gate-cli` integration: `pip install "agent-reliability-lab-cli[eval]"`
 
 ## Fault-Injection Suite (`NaiveRetryAgent` vs `ResilientPolicyAgent`)
 
