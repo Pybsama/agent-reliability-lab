@@ -24,7 +24,7 @@ flowchart LR
     INV --> RPT["Terminal / HTML Dashboard / agent-eval-gate Export"]
 ```
 
-Engineering docs: [Architecture](docs/architecture.md) · [ADRs](docs/design-decisions.md) · [Failure Modes](docs/failure-modes.md) · [Benchmark Methodology](docs/benchmark-methodology.md) · [Limitations](docs/limitations.md) · [Release Policy](docs/release-policy.md) · [Incident Museum Catalog](incidents/README.md) · [HTML Pages Gallery](docs/index.html) · [Connected 6-Tool Pipeline](examples/connected_pipeline/run_all_6_tools.py) · [Contributing](CONTRIBUTING.md)
+Engineering docs: [Architecture](docs/architecture.md) · [ADRs](docs/design-decisions.md) · [Failure Modes](docs/failure-modes.md) · [Benchmark Methodology](docs/benchmark-methodology.md) · [Limitations](docs/limitations.md) · [Release Policy](docs/release-policy.md) · [Incident Museum Catalog](incidents/README.md) · [HTML Pages Gallery](docs/index.html) · [Order Assistant 6-Tool Quality Gate](examples/order_assistant_gate/README.md) · [Connected 6-Tool Pipeline](examples/connected_pipeline/run_all_6_tools.py) · [Contributing](CONTRIBUTING.md)
 
 ## Quick Start
 

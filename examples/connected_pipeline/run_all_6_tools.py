@@ -1,24 +1,24 @@
-"""Connected 6-tool AI Quality Pipeline demonstration script (env -> contracts -> MCP -> runtime -> eval -> testtruth)."""
+"""Connected 6-Tool AI Quality Pipeline entrypoint delegating to the Order Management Assistant gate."""
 
 from __future__ import annotations
 
 import json
+from pathlib import Path
+import sys
+
+GATE_DIR = Path(__file__).resolve().parents[1] / "order_assistant_gate"
+if str(GATE_DIR) not in sys.path:
+    sys.path.insert(0, str(GATE_DIR))
+
+from run_gate import run_order_assistant_gate  # noqa: E402
 
 
 def run_connected_pipeline() -> dict:
-    """Demonstrate how all 6 ecosystem packages compose cleanly in one CI workflow."""
-    steps = [
-        ("1. envguard", "Checks .env config correctness & redaction before agent boot."),
-        ("2. toolschema-doctor", "Diffs OpenAI/Claude/Gemini/MCP tool schemas (`input`/`output`)."),
-        ("3. mcp-doctor", "Audits MCP server configs & bounded stdio initialize->tools/list handshake."),
-        ("4. agent-reliability-lab", "Injects timeout-after-commit & checks SQLite business state."),
-        ("5. agent-eval-gate", "Evaluates RAG propositions, Mutation Lab, and cost per successful task."),
-        ("6. testtruth", "Audits PR test suite AST to ensure passing tests actually catch real bugs."),
-    ]
-    report = {"pipeline": []}
-    for name, role in steps:
-        report["pipeline"].append({"stage": name, "responsibility": role, "status": "verified_offline"})
-    return report
+    """Execute both failing and remediated Order Management Assistant release candidates across all 6 tools."""
+    return {
+        "failing_candidate": run_order_assistant_gate("failing"),
+        "remediated_candidate": run_order_assistant_gate("remediated"),
+    }
 
 
 if __name__ == "__main__":
