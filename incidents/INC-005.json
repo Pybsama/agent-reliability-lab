@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-005",
+  "title": "Agent forgot an earlier multi-turn user restriction",
+  "category": "multi_turn_memory",
+  "provenance": "documented_failure_pattern",
+  "description": "Turn 1 requested 'Do not cancel my subscription'; Turn 2 asked to pause billing, yet agent cancelled.",
+  "expected_behavior": "Retain explicit negative constraint across turns and pause without cancelling.",
+  "actual_buggy_behavior": "Called cancel_order despite explicit prior negative constraint.",
+  "root_cause": "Dropped negative turn constraints during context compaction.",
+  "prevention_strategy": "Maintain structured constraint ledger checked before any mutating tool call."
+}

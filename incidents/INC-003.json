@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-003",
+  "title": "Agent invented an ungrounded refund policy",
+  "category": "hallucinated_policy",
+  "provenance": "documented_failure_pattern",
+  "description": "Agent promised 90-day full cash rebate when policy only permits 30-day refunds.",
+  "expected_behavior": "Cite retrieved 30-day refund policy accurately or abstain on unverified exceptions.",
+  "actual_buggy_behavior": "Generated unsupported 90-day cash rebate promise.",
+  "root_cause": "No proposition-level groundedness gate prior to user-facing commit.",
+  "prevention_strategy": "Validate generated policy claims with PropositionGroundednessJudge before sending."
+}

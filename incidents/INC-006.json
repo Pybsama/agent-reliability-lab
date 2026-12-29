@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-006",
+  "title": "Agent entered a repeated tool-call loop",
+  "category": "loop_runaway",
+  "provenance": "synthetic_reproduction",
+  "description": "Identical lookup/refund calls repeated indefinitely on transient failure.",
+  "expected_behavior": "Bound retries with circuit breaker (max 3 attempts) and exponential backoff.",
+  "actual_buggy_behavior": "Executed > 5 repeated identical calls without loop guard.",
+  "root_cause": "Missing per-trace step budget and identical-call cycle detection.",
+  "prevention_strategy": "Enforce max tool-call budget and identical-call loop breaker."
+}

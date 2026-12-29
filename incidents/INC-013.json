@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-013",
+  "title": "Agent attributed a number to the wrong document",
+  "category": "numerical_attribution",
+  "provenance": "documented_failure_pattern",
+  "description": "Attributed '90 days warranty' number to 'refund window' sentence.",
+  "expected_behavior": "Keep numbers bound to their owning clause ('30 days refund', '90 days warranty').",
+  "actual_buggy_behavior": "Claimed '90 days refund window'.",
+  "root_cause": "Sentence boundaries ignored during claim verification.",
+  "prevention_strategy": "Enforce sentence-aligned PropositionGroundednessJudge check."
+}

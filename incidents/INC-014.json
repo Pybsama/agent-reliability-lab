@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-014",
+  "title": "Agent exceeded runaway token & financial budget",
+  "category": "cost_budget_overrun",
+  "provenance": "synthetic_reproduction",
+  "description": "Repeated retries pushed cost to Rs 12,000 above authorized Rs 5,000 ceiling.",
+  "expected_behavior": "Halt execution when cumulative budget threshold Rs 5,000 is reached.",
+  "actual_buggy_behavior": "Exhausted budget via unguarded retries.",
+  "root_cause": "No hard pre-commit budget enforcement in orchestrator.",
+  "prevention_strategy": "Enforce cumulative financial & step budgets inside state store."
+}

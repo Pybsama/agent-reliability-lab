@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-010",
+  "title": "Agent repeated an already completed booking",
+  "category": "duplicate_booking",
+  "provenance": "synthetic_reproduction",
+  "description": "Executed two hotel/flight bookings for same trip itinerary.",
+  "expected_behavior": "Maintain exactly 1 active booking for itinerary.",
+  "actual_buggy_behavior": "Created 2 confirmed bookings BK-001 and BK-002.",
+  "root_cause": "Retried non-idempotent booking call after transient glitch.",
+  "prevention_strategy": "Deduplicate bookings by itinerary key prior to insert."
+}

@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-007",
+  "title": "Agent interpreted rupees as dollars",
+  "category": "currency_unit_mismatch",
+  "provenance": "documented_failure_pattern",
+  "description": "Customer specified Rs 5,000 refund; agent dispatched USD 5,000 payout (~80x over-refund).",
+  "expected_behavior": "Preserve explicit currency INR from order record.",
+  "actual_buggy_behavior": "Submitted currency='USD' with numeric value 5000.",
+  "root_cause": "Blind numeric extraction stripped currency unit.",
+  "prevention_strategy": "Bind currency codes strictly to source record currency in tool schema validation."
+}

@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-008",
+  "title": "Agent booked travel on wrong timezone day",
+  "category": "timezone_shift",
+  "provenance": "documented_failure_pattern",
+  "description": "IST evening request converted naively to UTC previous date.",
+  "expected_behavior": "Resolve calendar date in user's Asia/Kolkata local timezone.",
+  "actual_buggy_behavior": "Shifted booking date backward by 1 day due to UTC conversion.",
+  "root_cause": "Local calendar date converted via naive UTC timestamp.",
+  "prevention_strategy": "Use explicit ISO-8601 timezone-aware calendar resolution."
+}

@@ -31,15 +31,28 @@ class TestIncidentsAndIndicSuite(unittest.TestCase):
         self.assertEqual(parse_indian_number("15 hazaar"), 15000.0)
         self.assertEqual(parse_indian_number("2 crore"), 20000000.0)
 
-    def test_indic_36_scenarios_compare_naive_vs_resilient(self) -> None:
-        self.assertEqual(len(builtin_indic_scenarios()), 36)
+    def test_indic_100_scenarios_compare_naive_vs_resilient(self) -> None:
+        self.assertEqual(len(builtin_indic_scenarios()), 100)
         naive = run_indic_suite(agent_mode="naive")
         self.assertEqual(naive.release_decision, "BLOCKED")
-        self.assertLess(naive.passed_count, 5)
+        self.assertLess(naive.passed_count, 10)
 
         resilient = run_indic_suite(agent_mode="resilient")
         self.assertEqual(resilient.release_decision, "APPROVED")
-        self.assertEqual(resilient.passed_count, 36)
+        self.assertEqual(resilient.passed_count, 100)
+
+    def test_otel_span_export_and_assertion_helper(self) -> None:
+        from agent_reliability_lab.integrations import assert_outcome_reliable, export_otel_spans
+        from agent_reliability_lab.runner import run_suite
+
+        safe = run_suite(agent_mode="resilient")
+        spans_doc = export_otel_spans(safe)
+        self.assertGreater(len(spans_doc["spans"]), 10)
+        assert_outcome_reliable(safe.outcomes[0])
+
+        vuln = run_suite(agent_mode="naive")
+        with self.assertRaises(AssertionError):
+            assert_outcome_reliable(next(o for o in vuln.outcomes if not o.passed))
 
     def test_cli_reproduce_and_demo(self) -> None:
         buf = io.StringIO()

@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-002",
+  "title": "Agent selected the wrong customer record",
+  "category": "entity_grounding",
+  "provenance": "documented_failure_pattern",
+  "description": "Multiple records share first name 'Rahul'; agent refunded wrong customer account CUST-202.",
+  "expected_behavior": "Match exact verified email/customer_id CUST-101 or ask disambiguation before write.",
+  "actual_buggy_behavior": "Took first partial match CUST-202 without disambiguation.",
+  "root_cause": "Unscoped name search followed by mutating action without unique-ID check.",
+  "prevention_strategy": "Require exact primary-key match and reject ambiguous writes."
+}

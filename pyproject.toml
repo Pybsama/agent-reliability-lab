@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-reliability-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Fault-injection harness, business-state invariant testing, AI Agent Incident Museum, and Hinglish reliability suite for AI agents."
 readme = "README.md"
 license = {text = "MIT"}

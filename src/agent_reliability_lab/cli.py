@@ -10,6 +10,7 @@ from pathlib import Path
 from agent_reliability_lab._version import __version__
 from agent_reliability_lab.incidents import INCIDENT_CATALOG, reproduce_incident
 from agent_reliability_lab.indic import run_indic_suite
+from agent_reliability_lab.integrations import export_otel_spans
 from agent_reliability_lab.invariants import builtin_core_scenarios, load_scenarios
 from agent_reliability_lab.models import ReliabilityReport
 from agent_reliability_lab.reporter import (
@@ -52,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     p_test.add_argument("--agent", choices=("resilient", "naive"), default="resilient")
     p_test.add_argument("--format", choices=("text", "json"), default="text")
     p_test.add_argument("--html", type=Path, default=None, help="Optional HTML dashboard path.")
+    p_test.add_argument("--otel", type=Path, default=None, help="Export OpenTelemetry-compatible JSON spans.")
     p_test.add_argument("--export-eval-traces", type=Path, default=None, help="Export agent-eval-gate traces JSON.")
 
     p_rep = sub.add_parser("reproduce", help="Reproduce a cataloged incident from AI Agent Incident Museum.")
@@ -59,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     p_rep.add_argument("--fixed", action="store_true", help="Run with fixed idempotent policy.")
     p_rep.add_argument("--format", choices=("text", "json"), default="text")
 
-    p_ind = sub.add_parser("indic", help="Run the 36-case Hinglish / Hindi / Roman-Hindi reliability suite.")
+    p_ind = sub.add_parser("indic", help="Run the 100-case Hinglish / Hindi / Roman-Hindi reliability suite.")
     p_ind.add_argument("--agent", choices=("resilient", "naive"), default="resilient")
     p_ind.add_argument("--format", choices=("text", "json"), default="text")
     p_ind.add_argument("--html", type=Path, default=None)
@@ -117,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
         )
         if args.html is not None:
             args.html.write_text(render_reliability_html(merged), encoding="utf-8")
+        if args.otel is not None:
+            args.otel.write_text(json.dumps(export_otel_spans(merged), indent=2) + "\n", encoding="utf-8")
         if args.export_eval_traces is not None:
             args.export_eval_traces.write_text(
                 json.dumps({"traces": export_to_eval_gate_traces(merged)}, indent=2) + "\n",

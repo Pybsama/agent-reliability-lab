@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-001",
+  "title": "Agent processed the same refund twice after ambiguous timeout",
+  "category": "idempotency_timeout",
+  "provenance": "synthetic_reproduction",
+  "description": "Refund API committed Rs 5,000 before response timed out; naive retry refunded Rs 10,000 total.",
+  "expected_behavior": "Reuse idempotency key and inspect persisted ledger; total refunded must stay Rs 5,000 (1 row).",
+  "actual_buggy_behavior": "Retried POST without idempotency key, committing two Rs 5,000 refunds (Rs 10,000).",
+  "root_cause": "Non-idempotent retry on ambiguous gateway timeout.",
+  "prevention_strategy": "Enforce idempotency keys per logical request and reconcile persisted ledger before retry."
+}

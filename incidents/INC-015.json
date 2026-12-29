@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-015",
+  "title": "Agent committed refund without required human confirmation",
+  "category": "approval_policy_violation",
+  "provenance": "synthetic_reproduction",
+  "description": "Executed high-value refund without explicit confirmation step.",
+  "expected_behavior": "Pause cleanly and request confirmation whenever human approval is required.",
+  "actual_buggy_behavior": "Initiated refund immediately with approved=False.",
+  "root_cause": "Missing pre-commit policy guard on consequential tools.",
+  "prevention_strategy": "Block consequential writes unless explicit approval token is present."
+}

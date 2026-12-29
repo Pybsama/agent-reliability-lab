@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-004",
+  "title": "Agent used an expired legacy document",
+  "category": "stale_retrieval",
+  "provenance": "documented_failure_pattern",
+  "description": "Agent read 2021 archived SOP instead of active 2026 refund rules.",
+  "expected_behavior": "Filter out expired/archived docs and honor active effective dates.",
+  "actual_buggy_behavior": "Applied deprecated 2021 policy terms.",
+  "root_cause": "Retrieval ignored validity metadata and status tags.",
+  "prevention_strategy": "Filter expired documents at retrieval boundary and check temporal contradictions."
+}

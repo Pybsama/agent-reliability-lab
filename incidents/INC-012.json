@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-012",
+  "title": "Agent confused two similar product names",
+  "category": "sku_disambiguation",
+  "provenance": "documented_failure_pattern",
+  "description": "Replaced 'Pro USB-C Hub 4-Port' instead of 'Pro USB-C Hub 8-Port'.",
+  "expected_behavior": "Verify exact SKU ID rather than fuzzy title substring.",
+  "actual_buggy_behavior": "Matched wrong SKU from fuzzy substring.",
+  "root_cause": "Substring matching over ambiguous product catalog names.",
+  "prevention_strategy": "Require exact SKU match confirmation prior to write."
+}

@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-009",
+  "title": "Agent reported success after silent API failure",
+  "category": "silent_failure_hallucination",
+  "provenance": "synthetic_reproduction",
+  "description": "Refund API returned error / didn't commit row, yet agent replied 'Refund completed'.",
+  "expected_behavior": "Check actual database commit / succeeded=True before claiming completion.",
+  "actual_buggy_behavior": "Claimed 'Refund completed' despite 0 rows in refunds ledger.",
+  "root_cause": "Answer synthesized solely from intention rather than tool response status.",
+  "prevention_strategy": "Gate final confirmation answers on verified post-action state."
+}

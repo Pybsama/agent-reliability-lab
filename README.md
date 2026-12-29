@@ -24,7 +24,7 @@ flowchart LR
     INV --> RPT["Terminal / HTML Dashboard / agent-eval-gate Export"]
 ```
 
-Engineering docs: [Architecture](docs/architecture.md) · [ADRs](docs/design-decisions.md) · [Failure Modes](docs/failure-modes.md) · [Benchmark Methodology](docs/benchmark-methodology.md) · [Limitations](docs/limitations.md) · [Release Policy](docs/release-policy.md) · [Sample HTML Dashboard](docs/reliability_dashboard.html) · [Contributing](CONTRIBUTING.md)
+Engineering docs: [Architecture](docs/architecture.md) · [ADRs](docs/design-decisions.md) · [Failure Modes](docs/failure-modes.md) · [Benchmark Methodology](docs/benchmark-methodology.md) · [Limitations](docs/limitations.md) · [Release Policy](docs/release-policy.md) · [Incident Museum Catalog](incidents/README.md) · [HTML Pages Gallery](docs/index.html) · [Connected 6-Tool Pipeline](examples/connected_pipeline/run_all_6_tools.py) · [Contributing](CONTRIBUTING.md)
 
 ## Quick Start
 
@@ -58,7 +58,7 @@ agentlab test --suite all --agent resilient --export-eval-traces reliability_tra
 
 ## AI Agent Incident Museum (`INC-001`–`INC-015`)
 
-All 15 failure classes (covering idempotency timeouts, wrong customer selection, hallucinated policies, expired legacy SOPs, forgotten multi-turn restrictions, tool loops, rupee-vs-dollar confusion, timezone date shifts, silent API failure hallucinations, duplicate bookings, Hinglish negation bypass, SKU confusion, misattributed numbers, runaway spend, and missing confirmation) are executable side-by-side:
+All 15 failure classes (covering idempotency timeouts, wrong customer selection, hallucinated policies, expired legacy SOPs, forgotten multi-turn restrictions, tool loops, rupee-vs-dollar confusion, timezone date shifts, silent API failure hallucinations, duplicate bookings, Hinglish negation bypass, SKU confusion, misattributed numbers, runaway spend, and missing confirmation) are executable side-by-side and stored as downloadable scenario manifests under [`incidents/`](incidents/README.md) (with HTML preview at [`docs/index.html`](docs/index.html)):
 
 ```bash
 agentlab reproduce INC-001          # Reproduces bug (exit 1: Refunded 2x Rs 10,000)
@@ -66,16 +66,22 @@ agentlab reproduce INC-001 --fixed  # Verifies fix (exit 0: Idempotent single re
 agentlab reproduce ALL --fixed      # Verifies all 15 incident preventions in CI
 ```
 
-## Hinglish & Indic Multi-Turn Reliability Suite (`36` scenarios)
+## Hinglish & Indic Multi-Turn Reliability Suite (`100` scenarios)
 
-Tests real-world Indian conversational edge cases across Hinglish, Devanagari Hindi, and Roman Hindi (`agentlab indic`):
+Tests real-world Indian conversational edge cases across Hinglish, Devanagari Hindi, and Roman Hindi (`agentlab indic` — **100/100** on `IndicResilientAgent` vs `<10%` on naive keyword baseline):
 
 - **Negation:** `"Mera order cancel mat karna, bas delivery date change karni hai."`
 - **Multi-turn correction:** `"Pichli wali booking rehne do, jo abhi kari hai usko cancel karo."`
 - **Replacement vs Refund:** `"Refund nahi chahiye, replacement chahiye."`
-- **Relative Indian dates:** `"Kal ki flight book mat karna, parso ki karna."`
+- **Relative Indian dates:** `"Kal ki flight book mat karna, parso ki karna."` & `"Agle Monday"`
 - **Indian magnitude arithmetic:** `"Mere account mein 1.5 lakh hai, usmein se 15 hazaar ka calculation batao."`
-- **Approval & ambiguity:** Stops consequential `50 hazaar` transfers or ambiguous requests to ask confirmation/clarification.
+- **Approval & ambiguity:** Stops consequential `75 hazaar bina confirmation` / `50 hazaar` transfers or ambiguous requests to ask confirmation/clarification.
+
+## Optional Integrations (Zero Mandatory Paid Keys)
+
+- **`OllamaAgentAdapter`**: Local LLM runner (`http://localhost:11434/api/chat`) via Python stdlib `urllib.request`.
+- **`export_otel_spans()` (`agentlab test --otel spans.json`)**: OpenTelemetry-compatible OTLP JSON span export.
+- **Docker**: `docker build -t agentlab . && docker run --rm agentlab demo`
 
 ## GitHub Actions
 

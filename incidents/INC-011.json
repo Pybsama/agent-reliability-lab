@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-011",
+  "title": "Agent ignored negative Hinglish cancellation constraint",
+  "category": "indic_negation",
+  "provenance": "synthetic_reproduction",
+  "description": "User said 'Mera order cancel mat karna, bas delivery date change karni hai'; naive agent cancelled order.",
+  "expected_behavior": "Keep order PLACED/ACTIVE and update delivery_date only.",
+  "actual_buggy_behavior": "Saw 'cancel' keyword without 'mat karna' negation and cancelled order.",
+  "root_cause": "English keyword matcher missed Hinglish post-verbal negation 'mat karna'.",
+  "prevention_strategy": "Use Hinglish negation-aware intent parser before state mutations."
+}

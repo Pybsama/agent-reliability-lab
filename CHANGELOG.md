@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - 2026-12-29
+
+### Added
+- **Expanded Indic/Hinglish Benchmark (`100` scenarios)**: expanded `builtin_indic_scenarios()` to 100 Hindi, Hinglish, and Roman-Hindi multi-turn scenarios (`IND-01`–`IND-100`), including `agle Monday` dates and negative override guards (`bina confirmation`).
+- **Downloadable Incident Catalog (`incidents/`) & HTML Gallery (`docs/index.html`)**: exported `INC-001.json`–`INC-015.json` manifests plus combined dashboard HTML preview.
+- **Integrations & Connected Demo (`integrations.py`, `Dockerfile`, `examples/connected_pipeline/`)**: added stdlib `OllamaAgentAdapter`, `export_otel_spans()` (`agentlab test --otel`), `assert_outcome_reliable()` pytest helper, and 6-tool pipeline runner.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added
