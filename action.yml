@@ -1,0 +1,25 @@
+name: "agent-reliability-lab"
+description: "Run offline AI agent fault injection, business-state invariants, and Hinglish reliability gates"
+author: "Anjali Gupta"
+inputs:
+  suite:
+    description: "Suite to run: core, indic, or all"
+    required: false
+    default: "all"
+  agent:
+    description: "Agent mode: resilient or naive"
+    required: false
+    default: "resilient"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+    - name: Install agent-reliability-lab
+      shell: bash
+      run: pip install --no-deps "${{ github.action_path }}"
+    - name: Execute reliability gate
+      shell: bash
+      run: agentlab test --suite "${{ inputs.suite }}" --agent "${{ inputs.agent }}"
