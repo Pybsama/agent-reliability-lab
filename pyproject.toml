@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-reliability-lab"
+name = "agent-reliability-lab-cli"
 version = "0.2.0"
 description = "Fault-injection harness, business-state invariant testing, AI Agent Incident Museum, and Hinglish reliability suite for AI agents."
 readme = "README.md"
@@ -30,7 +30,7 @@ dependencies = []
 
 [project.optional-dependencies]
 eval = [
-  "agent-eval-gate @ git+https://github.com/anjalisrgi/agent-eval-gate.git@v0.2.0",
+  "agent-eval-gate-cli>=0.2.1",
 ]
 
 [project.urls]

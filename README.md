@@ -28,6 +28,8 @@ Engineering docs: [Architecture](docs/architecture.md) · [ADRs](docs/design-dec
 
 ## Quick Start
 
+*(PyPI package name: `agent-reliability-lab-cli` via [publish.yml](.github/workflows/publish.yml))*
+
 ```bash
 pip install git+https://github.com/anjalisrgi/agent-reliability-lab.git
 agentlab init
